@@ -167,25 +167,6 @@ curl -X GET "http://localhost:8090/api/historias/a-pequena-sereia"
 - **`usuarios`** - Usuários do sistema
 - **`criancas`** - Crianças vinculadas aos usuários
 
-### Modelo de Dados
-
-```sql
--- Exemplo de estrutura da tabela histórias
-CREATE TABLE historias (
-    id VARCHAR(191) PRIMARY KEY,
-    slug VARCHAR(191) UNIQUE NOT NULL,
-    titulo VARCHAR(255) NOT NULL,
-    autor VARCHAR(255) NOT NULL,
-    imagem_capa VARCHAR(500) NOT NULL,
-    licao TEXT NOT NULL,
-    faixa_etaria VARCHAR(50) NOT NULL,
-    descricao TEXT NOT NULL,
-    ativa BOOLEAN DEFAULT TRUE,
-    criada_em DATETIME DEFAULT CURRENT_TIMESTAMP,
-    atualizada_em DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-```
-
 ## 🛠️ Desenvolvimento
 
 ### Estrutura do Projeto
