@@ -1,0 +1,28 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: kidai_historia_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: kidai_root_senha_2024
+      MYSQL_DATABASE: kidai_historia
+      MYSQL_USER: kidai_usuario
+      MYSQL_PASSWORD: kidai_senha_2024
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "kidai_usuario", "-pkidai_senha_2024"]
+      timeout: 20s
+      retries: 10
+      interval: 30s
+      start_period: 30s
+
+volumes:
+  mysql_data:
+    driver: local
